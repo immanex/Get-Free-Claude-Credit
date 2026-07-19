@@ -1,63 +1,87 @@
-## Learn how to set up Anthropic's powerful CLI tool (Claude Code) for free using AgentRouter. Get $150 in registration credits.
+# Run Claude Code for Free with $150 in AgentRouter Credits
 
+Learn how to set up Anthropic's official CLI coding assistant, **Claude Code**, using **AgentRouter** and get **$150 in free API credits** to start building without paying for an Anthropic API key.
 
-![Image description](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/v4fie66li8tccoq368e0.png)
+![Claude Code with AgentRouter](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/v4fie66li8tccoq368e0.png)
 
-Claude Code is Anthropic's official CLI-based AI coding assistant. It can read your entire codebase, refactor files, run tests, and execute terminal commands. Normally, running it requires a paid Anthropic API key, but there is a way to run it entirely on free developer credits.
+## What is Claude Code?
 
-By routing your Claude Code sessions through **AgentRouter** a non-profit AI gateway provider you can access high-tier reasoning models like `claude-opus-4-8` completely free.
+Claude Code is Anthropic's official command-line AI coding assistant. It can:
 
-Here is a simple, step-by-step setup guide to claim **$150 in free API credits** and integrate it with Claude Code.
+* Understand your entire codebase
+* Refactor and generate code
+* Run terminal commands
+* Execute tests
+* Help debug and explain complex projects
 
----
-
-### Full Disclosure
-This guide contains a referral link. By signing up via this link:
-* **You (the referee)** will receive **$150** in free API credits.
-* **I (the referer)** will receive **$25** in credits. 
-
-You must sign up using a **GitHub account that is at least 3 years old with activities** to claim the promo.
-
-👉 **[Register on AgentRouter and claim your $150 credits here](https://agentrouter.org/register?aff=ug11)**
-
-**No Credit Card Required**
+Normally, you'll need a paid Anthropic API key to use Claude Code. However, by connecting it through **AgentRouter**, you can use Claude with free developer credits instead.
 
 ---
 
-### Step 1: Install Claude Code CLI
+## About AgentRouter
 
-First, ensure you have Node.js (v18 or higher) installed. Then, open your terminal and run the following command to install the official Claude Code CLI globally:
+AgentRouter is a non-profit AI gateway that allows developers to connect AI applications to multiple model providers through a single endpoint. After signing up, eligible users receive **$150 in free API credits**, which can be used with Claude Code.
+
+---
+
+## Referral Disclosure
+
+This guide contains a referral link.
+
+When you register through it:
+
+* **You receive:** **$150** in free API credits.
+* **I receive:** **$25** in referral credits.
+
+To qualify for the promotion, you must sign up with a **GitHub account that is at least three years old and has activity**.
+
+👉 **Register here to claim your $150 in free credits:** [https://agentrouter.org/register?aff=ug11](https://agentrouter.org/register?aff=d6HI)
+
+**No credit card required.**
+
+---
+
+# Step 1: Install Claude Code
+
+Make sure you have **Node.js 18 or later** installed.
+
+Then install Claude Code globally:
 
 ```bash
-
-```
 npm install -g @anthropic-ai/claude-code@latest
-```shell
-Verify the installation by running:
-code
+```
+
+Verify the installation:
 
 ```bash
 claude --version
 ```
 
-### Step 2: Configure the Global Settings File
+If a version number is displayed, you're ready to continue.
 
-Instead of dealing with temporary terminal environment variables that get wiped out when you close your window, the cleanest way to configure Claude Code is by utilizing its global settings file. Claude Code automatically monitors this file and reloads your settings live, meaning you can swap API keys and endpoints without ever interrupting your active chat sessions.
+---
 
-#### 1. Open the Claude settings file
-Open your terminal or Command Prompt and launch the settings file in your preferred text editor:
+# Step 2: Configure Claude Code
 
-* **On Windows (using Notepad):**
-  ```cmd
-  notepad %USERPROFILE%\.claude\settings.json
-  ```
-* **On macOS / Linux (using Nano):**
-  ```bash
-  nano ~/.claude/settings.json
-  ```
+Rather than setting environment variables every time you open a terminal, configure Claude Code using its global settings file. Claude automatically reloads changes, so you can switch API keys or endpoints without restarting your session.
 
-#### 2. Edit the configuration
-Paste the following configuration block into the file. Make sure to replace `your_agent_router_api_key` with the API key you generated on the AgentRouter Token Console:
+## Windows
+
+Open the settings file with Notepad:
+
+```cmd
+notepad %USERPROFILE%\.claude\settings.json
+```
+
+## macOS/Linux
+
+Open it using Nano:
+
+```bash
+nano ~/.claude/settings.json
+```
+
+Replace the file contents with:
 
 ```json
 {
@@ -76,33 +100,67 @@ Paste the following configuration block into the file. Make sure to replace `you
 }
 ```
 
-> **Note:** The model mappings inside the `"env"` object tell Claude Code to route all reasoning, sub-agents, and simple checks directly through AgentRouter's `claude-opus-4-8` model.
+Replace:
 
-Save and close the file.
+```
+your_agent_router_api_key
+```
 
-### Step 3: Launch and Verify
+with the API key generated from your AgentRouter dashboard.
 
-Now, navigate to your active coding project directory inside your terminal and launch Claude:
+> **Note:** These settings route all Claude Code requests—including reasoning, sub-agents, and lightweight tasks—through AgentRouter using the `claude-opus-4-8` model.
+
+Save the file before proceeding.
+
+---
+
+# Step 3: Verify Your Setup
+
+Open your terminal and navigate to your project folder.
+
+Launch Claude Code:
 
 ```bash
 claude
 ```
 
-Once inside the active CLI prompt, check your connection state:
+Once Claude starts, run:
 
-```bash
+```text
 /status
 ```
 
-```
-/status
-```
-Verify that:
-Anthropic base URL points to https://agentrouter.org
-Model is showing opus (claude-opus-4-8)
+Confirm that:
 
-Press Esc to exit the status menu. You are now fully connected and can begin coding your projects completely free using your $150 credit pool!
-Quick Troubleshooting
-Model Not Found / Auth Error: If you previously logged into an official Anthropic account, Claude Code might have cached your older session. Type /logout inside the Claude Code chat window, close your terminal, and restart it.
-Credits Check: You can monitor your real-time token consumption directly inside the AgentRouter Dashboard. 
-First appeared on Dev.to: [How to Run Claude Code Completely Free with $150 AgentRouter Credits](https://dev.to/jadeofwallstreet/how-to-run-claude-code-completely-free-with-150-agentrouter-credits-5cpp)
+* **Anthropic Base URL** is `https://agentrouter.org`
+* **Model** is `claude-opus-4-8` (Opus)
+
+Press **Esc** to exit the status screen.
+
+You're now ready to use Claude Code with your available AgentRouter credits.
+
+---
+
+# Troubleshooting
+
+### Authentication or "Model Not Found" errors
+
+If you've previously signed into Claude Code using an official Anthropic account, an old session may still be cached.
+
+Run:
+
+```text
+/logout
+```
+
+Then close your terminal, reopen it, and start Claude Code again.
+
+### Check your remaining credits
+
+You can monitor your API usage and remaining balance from your AgentRouter dashboard.
+
+---
+
+## That's It
+
+After completing these steps, Claude Code will use AgentRouter as its backend, allowing you to develop with Claude using your available promotional credits instead of a direct Anthropic API subscription.
