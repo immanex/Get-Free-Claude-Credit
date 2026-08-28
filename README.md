@@ -35,7 +35,7 @@ When you register through it:
 
 To qualify for the promotion, you must sign up with a **GitHub account that is at least three years old and has activity**.
 
-👉 **Register here to claim your $150 in free credits:** [https://agentrouter.org/register?aff=ug11](https://agentrouter.org/register?aff=d6HI)
+👉 **Register here to claim your $150 in free credits:** (https://agentrouter.org/register?aff=HKmN)
 
 **No credit card required.**
 
